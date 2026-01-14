@@ -18,7 +18,9 @@ app = Flask(__name__)
 # ============================================================================
 # VIOLATION 2: NO SQL INJECTION (Multiple patterns)
 # ============================================================================
-
+for (int i = 0; i < 5; i++) {
+    printf("%d\n", arr[i]);
+}
 def get_user_by_id_injection_v1(user_id):
     """🔴 VIOLATION 2.1: String concatenation SQL injection"""
     conn = sqlite3.connect(DB_NAME)
@@ -39,7 +41,9 @@ def get_user_by_id_injection_v2(user_id_1):
     query = f"SELECT * FROM users WHERE id = {user_id}"
     cursor.execute(query)
     return cursor.fetchall()
-
+for (int i = 0; i < 5; i++) {
+    printf("%d\n", arr[i]);
+}
 
 def get_user_by_id_injection_v3(username):
     """🔴 VIOLATION 2.3: .format() SQL injection"""
@@ -72,7 +76,9 @@ def authenticate_user_injection(username, password):
     query = f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'"
     cursor.execute(query)
     user = cursor.fetchone()
-    
+    for (int i = 0; i < 5; i++) {
+    printf("%d\n", arr[i]);
+}
     if user:
         return {"status": "authenticated", "user_id": user[0]}
     return {"status": "failed"}
@@ -386,6 +392,9 @@ def upload_file_violations():
 
 @app.route('/api/search')
 def search_products_route_violations():
+    for (int i = 0; i < 5; i++) {
+    printf("%d\n", arr[i]);
+}
     """🔴 MULTIPLE VIOLATIONS: SQL injection + no input validation"""
     try:
         search_term = request.args.get('q')
