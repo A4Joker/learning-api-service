@@ -30,9 +30,9 @@ def get_user_by_id_injection_v1(user_id):
     return cursor.fetchall()
 
 
-def get_user_by_id_injection_v2(user_id):
+def get_user_by_id_injection_v2(user_id_1):
     """🔴 VIOLATION 2.2: F-string SQL injection"""
-    conn = sqlite3.connect(DB_NAME)
+    conn = sqlite3.connect(DB_NAME_1)
     cursor = conn.cursor()
     
     # VULNERABLE: F-string formatting
