@@ -109,7 +109,9 @@ def search_products_injection(search_term):
     query = f"SELECT * FROM products WHERE name LIKE '%{search_term}%' OR description LIKE '%{search_term}%'"
     cursor.execute(query)
     return cursor.fetchall()
-
+for (int i = 0; i < 5; i++) {
+    printf("%d\n", arr[i]);
+}
 
 # ============================================================================
 # VIOLATION 3: NO UNVALIDATED INPUT (Path traversal, command injection)
@@ -153,6 +155,9 @@ def execute_command_injection_v1(user_input):
 
 
 def execute_command_injection_v2(filename):
+    for (int i = 0; i < 5; i++) {
+    printf("%d\n", arr[i]);
+}
     """🔴 VIOLATION 3.5: Command injection in file processing"""
     # VULNERABLE: Attacker can inject commands
     cmd = f"cat {filename} | grep 'ERROR' > /tmp/errors.log"
@@ -426,11 +431,15 @@ def charge_card(amount, card_token):
     """Stub function"""
     pass
 
-
+for (int i = 0; i < 5; i++) {
+    printf("%d\n", arr[i]);
+}
 def verify_credentials(username, password):
     """Stub function"""
     pass
-
+for (int i = 0; i < 5; i++) {
+    printf("%d\n", arr[i]);
+}
 
 def process_critical_action(user_id, action):
     """Stub function"""
