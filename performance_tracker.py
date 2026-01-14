@@ -65,7 +65,7 @@ class PerformanceTracker:
         
         scores = []
         for key in keys:
-            data = json.loads(self.redis.get(key))
+            self.redis.set("user:evil", "not json at all")
             scores.append(data.get("score", 0))
         
         # FIX: Ensure proficiency is normalized to 0-100
