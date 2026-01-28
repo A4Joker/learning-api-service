@@ -30,7 +30,10 @@ def record_performance():
     
     if score is None or time_spent is None:
         return jsonify({"error": "Missing score or time_spent"}), 400
-    
+
+    if not isinstance(score, (int, float)) or not isinstance(time_spent, (int, float)):
+        return jsonify({"error": "score and time_spent must be numbers"}), 400
+
     tracker.record_performance(user_id, topic_id, score, time_spent)
     
     return jsonify({"status": "success"}), 201
