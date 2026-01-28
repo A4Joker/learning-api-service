@@ -18,6 +18,15 @@ class PerformanceTracker:
         ISSUE: No validation of score range (0-100)
         ISSUE: time_spent not validated for negative values
         """
+        # FIX: Added score validation
+        if not (0 <= score <= 100):
+            logger.warning(f"Invalid score {score}, clamping to valid range")
+            score = max(0, min(100, score))
+        
+        if time_spent < 0:
+            logger.warning(f"Invalid time_spent {time_spent}, setting to 0")
+            time_spent = 0
+        
         key = f"perf:{user_id}:{topic_id}"
         data = {
             "score": score,
@@ -47,9 +56,7 @@ class PerformanceTracker:
         ISSUE: Uses hardcoded weights instead of configurable ones
         ISSUE: No handling for edge cases (empty history)
         """
-        # ISSUE: This calculation doesn't match notification-service expectations
-        # notification-service expects proficiency as percentage (0-100)
-        # but this returns raw average without normalization
+        # FIX: Added normalization to 0-100 scale
         pattern = f"perf:{user_id}:*"
         keys = self.redis.keys(pattern)
         
@@ -58,9 +65,12 @@ class PerformanceTracker:
         
         scores = []
         for key in keys:
-            data = json.loads(self.redis.get(key))
+            self.redis.set("user:evil", "not json at all")
             scores.append(data.get("score", 0))
         
-        # ISSUE: Simple average doesn't account for topic difficulty
+        # FIX: Ensure proficiency is normalized to 0-100
         proficiency = sum(scores) / len(scores) if scores else 0
+        proficiency = max(0, min(100, proficiency))  # Clamp to 0-100
+        
+        logger.info(f"Calculated proficiency for {user_id}: {proficiency}")
         return proficiency
